@@ -106,7 +106,8 @@ def apply(path, monitor, *, persist=True):
             raise RuntimeError('Video wallpaper failed to start; inspect its runtime log')
     elif path.suffix.lower() in IMAGES:
         ensure_awww()
-        run(['awww', 'img', '-o', monitor, str(path), '--transition-type', 'simple'])
+        # Simple swap: no fade/animation so the change lands instantly.
+        run(['awww', 'img', '-o', monitor, str(path), '--transition-type', 'none'])
         stop_owned('video-' + hashlib.sha256(monitor.encode()).hexdigest()[:12])
         preview(path)
     else:
