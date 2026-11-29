@@ -1,6 +1,6 @@
 #!/bin/bash
 # ============================================================
-# modules/14-webapps.sh — Chromium PWA desktop entries + icons
+# modules/13-webapps.sh — Google Chrome PWA desktop entries + icons
 # ============================================================
 # Reads app list from config/webapps.conf for easy customization.
 # ============================================================
@@ -8,7 +8,9 @@ should_skip "webapps" && return 0
 
 _wa_desktop_dir="${DESKTOP_DIR:-$HOME/.local/share/applications}"
 _wa_icon_dir="${ICON_DIR:-$HOME/.local/share/icons/apps}"
-_wa_browser="${BROWSER:-chromium}"
+# The Arch/chaotic 'google-chrome' package only installs the
+# 'google-chrome-stable' wrapper binary — there is no 'google-chrome' command.
+_wa_browser="${BROWSER:-google-chrome-stable}"
 _wa_conf="${WEBAPPS_CONF:-$REPO_DIR/config/webapps.conf}"
 
 log_action "Creating Web Apps and desktop entries..."

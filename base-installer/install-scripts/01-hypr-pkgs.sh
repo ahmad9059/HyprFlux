@@ -73,8 +73,8 @@ hypr_package_2=(
 
   # ── HyprFlux required (was modules/03-packages.sh — merged here so the
   #    base installer is the SINGLE package step) ──
-  foot lsd bat neovim firefox tmux yazi zoxide
-  qt6-5compat chromium npm plymouth rclone lazygit github-cli
+  foot lsd bat neovim firefox google-chrome tmux yazi zoxide
+  qt6-5compat npm plymouth rclone lazygit github-cli
   networkmanager power-profiles-daemon
 
   # ── HyprFlux default apps (was modules/17-optional-packages.sh — no

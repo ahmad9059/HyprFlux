@@ -125,7 +125,7 @@
     "artist-len": 12,
     "max-length": 28,
     "tooltip-format": "{player}: {title}\n{artist}\nLeft: play/pause · Middle: previous · Right: next",
-    "player-icons": {"default": "", "spotify": "", "firefox": "", "chromium": "", "mpv": "󰐹", "vlc": "󰕼"}
+    "player-icons": {"default": "", "spotify": "", "firefox": "", "google-chrome": "", "mpv": "󰐹", "vlc": "󰕼"}
   },
   "network": {
     "interval": 5,

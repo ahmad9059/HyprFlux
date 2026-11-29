@@ -69,7 +69,10 @@ GRUB_THEME_DIR="${GRUB_THEME_DIR:-/tmp/hyprflux-grub}"
 # Web apps
 DESKTOP_DIR="${DESKTOP_DIR:-$HOME/.local/share/applications}"
 ICON_DIR="${ICON_DIR:-$HOME/.local/share/icons/apps}"
-BROWSER="${BROWSER:-chromium}"
+# PWA/webapp launcher. The Arch/chaotic package 'google-chrome' only
+# installs the 'google-chrome-stable' wrapper binary — there is no
+# 'google-chrome' command, so the default must name the wrapper.
+BROWSER="${BROWSER:-google-chrome-stable}"
 WEBAPPS_CONF="${WEBAPPS_CONF:-$SCRIPT_DIR/config/webapps.conf}"
 
 # AI tools

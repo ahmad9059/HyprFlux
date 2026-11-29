@@ -26,7 +26,7 @@ hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("foliate"), { description = "Foliate 
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(scriptsDir .. "/ClipManager.sh"), { description = "Clipboard Manager" })
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("code --ozone-platform=x11"), { description = "Visual Studio Code" })
 hl.bind(mainMod .. " + ALT + O", hl.dsp.exec_cmd("obsidian --ozone-platform=x11"), { description = "Obsidian" })
-hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("chromium --new-window --ozone-platform=wayland --app=https://open.spotify.com"), { description = "Spotify" })
+hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("google-chrome-stable --new-window --ozone-platform=wayland --app=https://open.spotify.com"), { description = "Spotify" })
 hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("vesktop"), { description = "Vesktop (Discord)" })
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("if command -v 64gram-desktop >/dev/null 2>&1; then exec 64gram-desktop; else exec telegram-desktop; fi"), { description = "Telegram" })
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("fdm"), { description = "Free Download Manager" })
