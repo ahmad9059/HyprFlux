@@ -1,7 +1,7 @@
 -- HyprFlux — https://github.com/ahmad9059/HyprFlux
 -- Window rules and layer rules (Lua module, Hyprland >= 0.55)
 --
--- Replaces: UserConfigs/WindowRules.conf (96 rules + 3 layer rules, plus live rule 97)
+-- Replaces: UserConfigs/WindowRules.conf (96 rules + 5 layer rules, plus live rule 97)
 -- Wiki: https://wiki.hypr.land/Configuring/Window-Rules/
 --
 -- ORDER MATTERS: rules evaluate top-to-bottom; for a given effect the LAST
@@ -63,7 +63,7 @@ hl.window_rule({
 hl.window_rule({
     name = "windowrule-8",
     tag = "+notif",
-    match = { class = "^(swaync-control-center|swaync-notification-window|swaync-client|class)$" },
+    match = { class = "^(swaync-control-center|swaync-notification-window|swaync-client)$" },
 })
 
 -- ========================= HyprFlux settings tag ========================
@@ -313,11 +313,12 @@ hl.window_rule({
 })
 
 -- ============================ Custom rules ==============================
+-- Spotify launched as a Chrome PWA (SUPER+S) belongs in the nyx special
+-- workspace with the native client, not on the browser workspace.
 hl.window_rule({
     name = "windowrule-47",
-    tag = "+browser",
-    tile = true,
-    match = { class = "^([Cc]hromium)$" },
+    workspace = "special:nyx",
+    match = { class = "^chrome-open\\.spotify\\.com.*$" },
 })
 
 hl.window_rule({
@@ -432,7 +433,10 @@ hl.window_rule({
 hl.window_rule({
     name = "windowrule-63",
     workspace = "2",
-    match = { tag = "browser*" },
+    -- Spotify's Chrome PWA is tagged +browser but belongs in special:nyx
+    -- (windowrule-47), so exclude it here; the later browser route would
+    -- otherwise win and drop it on ws 2.
+    match = { tag = "browser*", class = "negative:^chrome-open\\.spotify\\.com.*$" },
 })
 
 hl.window_rule({
@@ -499,6 +503,14 @@ hl.window_rule({
 })
 
 -- =============================== FLOAT ==================================
+-- Terminals sometimes request maximize/fullscreen on open; ignore it so they
+-- tile normally instead of hijacking the workspace.
+hl.window_rule({
+    name = "windowrule-74",
+    suppress_event = "maximize fullscreen",
+    match = { class = "^(Alacritty|kitty|kitty-dropterm|foot)$" },
+})
+
 hl.window_rule({
     name = "windowrule-75",
     float = true,
@@ -674,6 +686,23 @@ hl.layer_rule({
     blur = true,
     ignore_alpha = 0,
     match = { namespace = "notifications" },
+})
+
+-- SwayNC draws its popups and control center as layer surfaces with their own
+-- namespaces. Without these, the panel gets no blur (the generic
+-- "notifications" namespace above is for dunst/mako, which SwayNC never uses).
+hl.layer_rule({
+    name = "layerrule-swaync-notif",
+    blur = true,
+    ignore_alpha = 0,
+    match = { namespace = "swaync-notification-window" },
+})
+
+hl.layer_rule({
+    name = "layerrule-swaync-cc",
+    blur = true,
+    ignore_alpha = 0,
+    match = { namespace = "swaync-control-center" },
 })
 
 -- Power menu (wlogout): frosted background so what is behind it is not readable
