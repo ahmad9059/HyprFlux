@@ -154,16 +154,42 @@ ssh -i "$KEYFILE" -o StrictHostKeyChecking=accept-new -o ConnectTimeout=25 "arch
 - Root gives: `Please login as the user "arch" rather than the user "root".`
 - First ~30–60 s the port can be **refused** — sshd is still starting; retry.
 
-## Step 5 — Prove the box is really fresh (do NOT pre-fix anything)
+## Step 5 — Prepare the image with `pacman_init.sh` (default profile)
+
+The Arch AMI ships `/etc/pacman.d/pacman_init.sh`. Run it as root **before** the
+installer. It initializes/populates the pacman keyring and writes a region-aware
+reflector mirrorlist (for `ap-south-1`: `IN,SG,US`), which makes package
+downloads fast and keeps the chaotic-AUR CDN reachable.
+
+```bash
+ssh -i "$KEYFILE" "arch@$IP" 'sudo bash /etc/pacman.d/pacman_init.sh'
+ssh -i "$KEYFILE" "arch@$IP" 'sudo pacman -Syy; echo "--- mirrors ---"; head -6 /etc/pacman.d/mirrorlist; echo "--- keyring ---"; pacman-key --list-keys 2>/dev/null | head -3'
+```
+
+Why this matters: without fast mirrors, `yay -S waybar-git` can miss the
+chaotic-AUR binary and fall back to an **AUR source build** (meson + ninja + LTO).
+On `t3.micro` that adds 20–40 minutes and can OOM.
+
+**Confirm chaotic-AUR actually serves the prebuilt packages** (the installer adds
+the repo via `scripts/initial.sh`; check after it has run):
+
+```bash
+ssh -i "$KEYFILE" "arch@$IP" 'pacman -Sl chaotic-aur 2>/dev/null | grep -E "^(chaotic-aur )?(waybar-git|mpvpaper) " || echo "chaotic not yet synced"'
+```
+
+### Two test profiles — pick deliberately
+
+| Profile | Prep | What it validates |
+|---|---|---|
+| **A. Full install readiness** (default) | Run `pacman_init.sh`, swap | Realistic user install; chaotic-AUR binaries; fast mirrors |
+| **B. Bootstrap self-healing** | **No** keyring/mirror prep; swap only | `install.sh` initializes a missing keyring, survives `TERM=dumb`/unset |
+
+For Profile B, first assert the box is untouched:
 
 ```bash
 ssh -i "$KEYFILE" "arch@$IP" 'ls -d /etc/pacman.d/gnupg 2>&1 || echo "keyring: ABSENT"; command -v git || echo "git: missing"; echo "TERM=${TERM:-<unset>}"'
 ```
-
-Expected on a fresh AMI: keyring **ABSENT**, git **missing**, `TERM=dumb` (or unset).
-Do **not** run `/etc/pacman.d/pacman_init.sh` or `pacman-key` here — the installer
-must handle those itself. `pacman_init.sh` is only for setting up an environment
-manually when you deliberately want to skip testing the bootstrap.
+Expected: keyring **ABSENT**, git **missing**, `TERM=dumb` (or unset).
 
 Check `/` is ~30 GB. This AMI's `growpart` runs on boot and expands the filesystem.
 If it did not, run on the instance:
@@ -171,8 +197,9 @@ If it did not, run on the instance:
 
 ## Step 6 — Swap (memory relief only, 1 GB RAM)
 
-Not an installer fix; it prevents AUR source builds from OOM-killing at `make`.
-Keep upstream behaviour identical otherwise. Swap regardless of the package set.
+Not an installer fix; it prevents compiler/LTO spikes from OOM-killing. Swap does
+**not** avoid an AUR source build — run `pacman_init.sh` (Step 5) or use `t3.small`
+if `waybar-git` still builds from source. Keep upstream behaviour identical otherwise.
 
 ```bash
 ssh -i "$KEYFILE" "arch@$IP" 'sudo fallocate -l 4G /swapfile || sudo dd if=/dev/zero of=/swapfile bs=1M count=4096 status=none; sudo chmod 600 /swapfile; sudo mkswap /swapfile >/dev/null; sudo swapon /swapfile; free -h | head -3'
@@ -300,14 +327,19 @@ Waybar not running. Style will apply on next launch.
    Using `/dev/xvda` attaches the 30 GB volume as a *second* disk and leaves `/`
    at 8 GB (install will run out of space).
 2. **Log in as `arch`, not `root`.** Root is rejected by the image.
-3. **Do not pre-initialize the keyring** when testing the bootstrap — that masks
-   the exact bug the test exists to catch.
+3. **Run `pacman_init.sh` first for normal installs.** Without it, slow mirrors can
+   make `yay -S waybar-git` fall back to an AUR **source build** (meson/ninja/LTO),
+   adding 20–40 min and risking OOM on `t3.micro`. Skip it **only** when the goal is
+   to validate the bootstrap's own keyring/mirror self-healing (Profile B).
 4. **Run detached** (`setsid nohup … </dev/null`). A dropped SSH session otherwise
    kills the install; watch a sentinel file instead of holding one long connection.
 5. **Copy logs before terminating.**
 6. **Verify the served one-liner is current** before blaming the installer.
 7. **No GPU/display** — never assert on Hyprland runtime state, only config parsing
    and installed files.
+8. **The install log can become one giant line.** Progress spinners overwrite
+   without newlines, so `tail` can dump hundreds of KB. Prefer process inspection
+   (`pgrep -af 'meson|ninja|makepkg|pacman'`) and `pacman -Q <pkg>` to see stage.
 
 ## Copy-paste fast path
 
@@ -329,4 +361,28 @@ aws ec2 wait instance-running --region "$AWS_REGION" --instance-ids "$IID"
 aws ec2 wait instance-status-ok --region "$AWS_REGION" --instance-ids "$IID"
 IP=$(aws ec2 describe-instances --region "$AWS_REGION" --instance-ids "$IID" --query 'Reservations[0].Instances[0].PublicIpAddress' --output text)
 echo "IID=$IID IP=$IP"
+
+# Prepare the image: region mirrors + keyring (so chaotic-AUR binaries are used)
+ssh -i "$KEYFILE" -o StrictHostKeyChecking=accept-new "arch@$IP" \
+  'sudo bash /etc/pacman.d/pacman_init.sh && sudo pacman -Syy'
+
+# Swap (memory relief)
+ssh -i "$KEYFILE" "arch@$IP" \
+  'sudo fallocate -l 4G /swapfile || sudo dd if=/dev/zero of=/swapfile bs=1M count=4096 status=none; sudo chmod 600 /swapfile; sudo mkswap /swapfile >/dev/null; sudo swapon /swapfile'
+
+# Run the public one-liner detached
+ssh -i "$KEYFILE" "arch@$IP" 'bash -s' <<'REMOTE'
+cat > "$HOME/hf-run.sh" <<'EOS'
+#!/bin/bash
+set -o pipefail
+echo "=== START $(date -Is) TERM=${TERM:-<unset>} ==="
+sh <(curl -fsSL https://www.hyprflux.dev/install)
+rc=$?
+echo "=== EXIT:$rc $(date -Is) ==="
+echo "$rc" > "$HOME/.hf-exit"
+EOS
+chmod +x "$HOME/hf-run.sh"
+rm -f "$HOME/.hf-exit" "$HOME/hf-install.log"
+setsid nohup "$HOME/hf-run.sh" > "$HOME/hf-install.log" 2>&1 < /dev/null &
+REMOTE
 ```
