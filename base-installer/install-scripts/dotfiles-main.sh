@@ -46,7 +46,7 @@ fi
 
 # Guard against accidental divergence: if base-dots/config ever drifts from
 # .config/, warn loudly (CI also enforces this).
-if ! diff -rq "$HYPRFLUX_CONFIG_DIR" "$DOTS_DIR/config" >/dev/null 2>&1; then
+if ! diff -rq --no-dereference "$HYPRFLUX_CONFIG_DIR" "$DOTS_DIR/config" >/dev/null 2>&1; then
   echo -e "$WARN base-dots/config differs from .config/ — .config/ is the source of truth." 2>&1 | tee -a "$LOG"
 fi
 

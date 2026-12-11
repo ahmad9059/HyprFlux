@@ -1,5 +1,8 @@
 references/
 __pycache__/
 
+# Runtime wallpaper artifacts (machine-specific, recreated by the app)
+.config/rofi/.current_wallpaper
+base-dots/config/rofi/.current_wallpaper
 
 /session-ses_0153.md

@@ -11,6 +11,10 @@
 
 set -e
 
+# Headless / SSH / piped runs often have no TERM. `clear` and `tput` need one,
+# and under `set -e` the first screen clear would abort the whole installer.
+export TERM="${TERM:-xterm-256color}"
+
 # ====== Configurable URLs (available in both bootstrap & main) ======
 HYPRFLUX_REPO="${HYPRFLUX_REPO:-https://github.com/ahmad9059/HyprFlux.git}"
 HYPRFLUX_DIR="${HYPRFLUX_DIR:-$HOME/HyprFlux}"
@@ -27,7 +31,14 @@ if [[ -z "$_script_dir" ]] || [[ "$_script_dir" == "/dev/fd" ]] || [[ "$_script_
   echo "  Bootstrapping HyprFlux (running from curl pipe)..."
   echo ""
 
-  # Ensure git is available
+  # Ensure git is available. A fresh Arch image (cloud/minimal) may have no
+  # pacman keyring at all, which makes the first `pacman -Sy` fail with
+  # "keyring is not writable" and aborts the bootstrap under `set -e`.
+  if [[ ! -d /etc/pacman.d/gnupg ]]; then
+    echo "  Initializing pacman keyring..."
+    sudo pacman-key --init 2>/dev/null || true
+    sudo pacman-key --populate archlinux 2>/dev/null || true
+  fi
   if ! command -v git &>/dev/null; then
     echo "  Installing git..."
     sudo pacman -Sy --noconfirm git
@@ -68,7 +79,7 @@ source "$SCRIPT_DIR/lib/git.sh"
 setup_logging "$HYPRFLUX_LOGS_DIR/install.log"
 
 # ====== Banner ======
-clear
+clear 2>/dev/null || true
 echo -e "\n"
 echo -e "${CYAN}     ██╗  ██╗██╗   ██╗██████╗ ██████╗ ███████╗██╗     ██╗   ██╗██╗  ██╗${RESET}"
 echo -e "${CYAN}     ██║  ██║╚██╗ ██╔╝██╔══██╗██╔══██╗██╔════╝██║     ██║   ██║╚██╗██╔╝${RESET}"
@@ -124,7 +135,7 @@ chmod +x "$ARCH_HYPRLAND_DIR/install.sh"
 log_ok "base-installer script completed!"
 
 # ====== Step 2: HyprFlux banner ======
-clear
+clear 2>/dev/null || true
 echo -e "\n"
 echo -e "${MAGENTA}┌┬┐┌─┐┌┬┐┌─┐┬┬  ┌─┐┌─┐┌─┐  ┬┌┐┌┌─┐┌┬┐┌─┐┬  ┬  ┌─┐┬─┐${RESET}"
 echo -e "${MAGENTA} │││ │ │ ├┤ ││  ├┤ └─┐└─┐  ││││└─┐ │ ├─┤│  │  ├┤ ├┬┘${RESET}"
