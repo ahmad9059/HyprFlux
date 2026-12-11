@@ -6,11 +6,11 @@
 packages=(
   cliphist
   kvantum
-  rofi-wayland
+  rofi
   imagemagick
   swaync
-  swww
-  waybar
+  awww
+  waybar-git
   wl-clipboard
   wlogout
   kitty

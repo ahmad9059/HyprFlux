@@ -4,21 +4,25 @@
 
 set -e
 
+# tput can fail without a usable TTY (TERM=dumb/unset). Never let that, under
+# `set -e`, abort a script halfway through provisioning.
+_tput() { tput "$@" 2>/dev/null || true; }
+
 # Set some colors for output messages
-OK="$(tput setaf 2)[OK]$(tput sgr0)"
-ERROR="$(tput setaf 1)[ERROR]$(tput sgr0)"
-NOTE="$(tput setaf 3)[NOTE]$(tput sgr0)"
-INFO="$(tput setaf 4)[INFO]$(tput sgr0)"
-WARN="$(tput setaf 3)[WARN]$(tput sgr0)"
-CAT="$(tput setaf 6)[ACTION]$(tput sgr0)"
-MAGENTA="$(tput setaf 5)"
-ORANGE="$(tput setaf 214)"
-WARNING="$(tput setaf 1)"
-YELLOW="$(tput setaf 3)"
-GREEN="$(tput setaf 2)"
-BLUE="$(tput setaf 4)"
-SKY_BLUE="$(tput setaf 6)"
-RESET="$(tput sgr0)"
+OK="$(_tput setaf 2)[OK]$(_tput sgr0)"
+ERROR="$(_tput setaf 1)[ERROR]$(_tput sgr0)"
+NOTE="$(_tput setaf 3)[NOTE]$(_tput sgr0)"
+INFO="$(_tput setaf 4)[INFO]$(_tput sgr0)"
+WARN="$(_tput setaf 3)[WARN]$(_tput sgr0)"
+CAT="$(_tput setaf 6)[ACTION]$(_tput sgr0)"
+MAGENTA="$(_tput setaf 5)"
+ORANGE="$(_tput setaf 214)"
+WARNING="$(_tput setaf 1)"
+YELLOW="$(_tput setaf 3)"
+GREEN="$(_tput setaf 2)"
+BLUE="$(_tput setaf 4)"
+SKY_BLUE="$(_tput setaf 6)"
+RESET="$(_tput sgr0)"
 
 # Legacy Install-Logs dir removed — see HYPRFLUX_LOGS_DIR below.
 
@@ -30,7 +34,7 @@ show_progress() {
                       "○○○○○●○○○○" "○○○○○○●○○○" "○○○○○○○●○○" "○○○○○○○○●○" "○○○○○○○○○●") 
     local i=0
 
-    tput civis 
+    _tput civis
     printf "\r${NOTE} Installing ${YELLOW}%s${RESET} ..." "$package_name"
 
     while ps -p $pid &> /dev/null; do
@@ -40,7 +44,7 @@ show_progress() {
     done
 
     printf "\r${NOTE} Installing ${YELLOW}%s${RESET} ... Done!%-20s \n" "$package_name" ""
-    tput cnorm  
+    _tput cnorm
 }
 
 

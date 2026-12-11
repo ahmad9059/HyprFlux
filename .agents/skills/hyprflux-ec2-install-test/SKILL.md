@@ -13,7 +13,7 @@ description: >
   EC2 has no GPU or display, so only packages and on-disk config are validated.
 metadata:
   author: ahmad9059
-  last-updated: '2026-12-11'
+  last-updated: '2026-12-12'
   keywords:
     - hyprflux
     - ec2
@@ -281,10 +281,18 @@ Pass criteria:
 
 - `EXIT=0` from the sentinel file.
 - `grep -c "\[ERROR\]" ~/hf-install.log` → **0**.
-- All packages above installed.
+- `grep -c "exited with status" ~/hf-install.log` → **0** (per-script abort warning).
+- All packages above installed — **especially `hyprlock`, `hypridle`** and `waybar-git`.
+- `systemctl is-enabled sddm` → **enabled**.
 - `lua failures=0`, foot OK, waybar JSON OK.
 - `verify-hyprland-config.sh` prints `config ok`.
 - `["[OK] Dotfiles setup complete! (16 modules ran)"]` in the log.
+
+> **Exit 0 is necessary but not sufficient.** The base installer runs each
+> script as a child and historically ignored its exit status, so a script can
+> abort halfway (`set -e` + a failing command) and still yield `EXIT=0` with a
+> half-provisioned desktop — e.g. `hyprlock`/`hypridle` missing and `sddm`
+> disabled. Always assert the items above, not just the exit code.
 
 ## Step 10 — Capture evidence, then terminate
 
@@ -314,7 +322,8 @@ Waybar not running. Style will apply on next launch.
 | Symptom | Meaning |
 |---|---|
 | `keyring is not writable` / `Public keyring not found` | Bootstrap tried `pacman -Sy` before the keyring existed → real installer bug (fixed by initializing the keyring in `install.sh`). |
-| `TERM environment variable not set` / `clear: terminal 'dumb' unknown` | Unset/`dumb` `TERM` under `set -e` → real installer bug (fixed by `export TERM` default + guarded `clear`). |
+| `TERM environment variable not set` / `clear: terminal 'dumb' unknown` | Unset/`dumb` `TERM` under `set -e` → real installer bug (fixed by `export TERM` default + guarded `clear`/`tput`). |
+| `EXIT=0` but `hyprlock`/`hypridle` missing, `sddm` disabled | A base-installer script aborted under `set -e` (classically bare `tput civis` with `TERM=dumb`) while the parent ignored its exit code. Fixed by guarding `tput` in `Global_functions.sh` and warning in `execute_script`. |
 | `base-dots/config differs from .config/` | Parity check followed a dangling symlink → use `diff -rq --no-dereference`, and never commit runtime symlinks. |
 | `Could not detect monitor resolution` | Expected: no compositor running. |
 | `waybar JSON: Missing ','` | Real bug in `16-hardware-detect.sh` hwmon rewrite if it appears. |
@@ -340,6 +349,9 @@ Waybar not running. Style will apply on next launch.
 8. **The install log can become one giant line.** Progress spinners overwrite
    without newlines, so `tail` can dump hundreds of KB. Prefer process inspection
    (`pgrep -af 'meson|ninja|makepkg|pacman'`) and `pacman -Q <pkg>` to see stage.
+9. **`EXIT=0` does not mean "fully provisioned".** Base-installer scripts run as
+   children with `set -e`; a failing `tput`/command aborts one script silently.
+   Always assert `hyprlock`, `hypridle`, `waybar-git` and `systemctl is-enabled sddm`.
 
 ## Copy-paste fast path
 

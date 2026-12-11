@@ -102,7 +102,15 @@ execute_script() {
   if [ -f "$script_path" ]; then
     chmod +x "$script_path"
     if [ -x "$script_path" ]; then
-      env "$script_path"
+      # Surface failures instead of hiding them: a script that dies partway
+      # (e.g. under `set -e`) used to leave a half-provisioned system while the
+      # overall install still reported success.
+      local rc=0
+      env "$script_path" || rc=$?
+      if [ "$rc" -ne 0 ]; then
+        echo "${WARN} [HyprFlux] Script '${script}' exited with status ${rc} — continuing; check the install logs." | tee -a "$LOG"
+      fi
+      return 0
     else
       echo "Failed to make script '$script' executable."
     fi

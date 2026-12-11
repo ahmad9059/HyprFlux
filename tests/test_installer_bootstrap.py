@@ -14,7 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 class BootstrapTests(unittest.TestCase):
     def test_installer_defines_a_term_fallback(self):
         text = (ROOT / 'install.sh').read_text()
-        self.assertRegex(text, r'export TERM="\$\{TERM:-[^}]+\}"')
+        self.assertIn('export TERM=xterm-256color', text)
+        self.assertIn('"$TERM" == "dumb"', text)
 
     def test_bootstrap_initializes_a_missing_pacman_keyring(self):
         text = (ROOT / 'install.sh').read_text()
@@ -34,6 +35,25 @@ class BootstrapTests(unittest.TestCase):
     def test_parity_check_matches_ci_and_does_not_dereference(self):
         text = (ROOT / 'base-installer/install-scripts/dotfiles-main.sh').read_text()
         self.assertIn('diff -rq --no-dereference', text)
+
+    def test_base_installer_tput_calls_are_guarded(self):
+        text = (ROOT / 'base-installer/install-scripts/Global_functions.sh').read_text()
+        self.assertIn('_tput()', text)
+        self.assertRegex(text, r'_tput civis')
+        self.assertRegex(text, r'_tput cnorm')
+        # No bare capability calls that abort under `set -e`.
+        self.assertNotRegex(text, r'(?m)^\s*tput\s+(civis|cnorm)\b')
+
+    def test_execute_script_reports_child_failures(self):
+        text = (ROOT / 'base-installer/install.sh').read_text()
+        self.assertIn('exited with status', text)
+
+    def test_final_check_uses_current_package_names(self):
+        text = (ROOT / 'base-installer/install-scripts/02-Final-Check.sh').read_text()
+        for pkg in ('rofi', 'awww', 'waybar-git', 'hyprlock', 'hypridle', 'hyprland'):
+            self.assertRegex(text, r'(?m)^\s*' + pkg + r'\s*$')
+        self.assertNotIn('rofi-wayland', text)
+        self.assertNotIn('swww', text)
 
 
 if __name__ == '__main__':

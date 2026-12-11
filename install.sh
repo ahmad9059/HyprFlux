@@ -11,9 +11,12 @@
 
 set -e
 
-# Headless / SSH / piped runs often have no TERM. `clear` and `tput` need one,
-# and under `set -e` the first screen clear would abort the whole installer.
-export TERM="${TERM:-xterm-256color}"
+# Headless / SSH / piped runs often have no usable TERM. `clear` and `tput`
+# need a real capability set, and `TERM=dumb` makes `tput` fail — which, under
+# `set -e`, aborts the installer (and the base-installer scripts).
+if [[ -z "${TERM:-}" || "$TERM" == "dumb" ]]; then
+  export TERM=xterm-256color
+fi
 
 # ====== Configurable URLs (available in both bootstrap & main) ======
 HYPRFLUX_REPO="${HYPRFLUX_REPO:-https://github.com/ahmad9059/HyprFlux.git}"
