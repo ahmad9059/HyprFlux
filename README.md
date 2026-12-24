@@ -63,9 +63,9 @@ The [HyprFlux ISO](https://github.com/ahmad9059/HyprFlux-ISO) installs the compl
 
 ### Download
 
-**[Download HyprFlux ISO v2.0.0](https://www.hyprflux.dev/download/latest)** (4.7 GB)
+**[Download HyprFlux ISO v2.0.0](https://www.hyprflux.dev/download/latest)**
 
-The [download page](https://www.hyprflux.dev/general/download) always has the current version. The ISO is rebuilt about every 10 days with current Arch Linux packages. Its checksum is at [download/latest.sha256](https://www.hyprflux.dev/download/latest.sha256), the release notes are in the [ISO releases](https://github.com/ahmad9059/HyprFlux-ISO/releases/latest), and older versions are on [SourceForge](https://sourceforge.net/projects/hyprflux/files/).
+The [download page](https://www.hyprflux.dev/general/download) always has the current version. The ISO is rebuilt after changes and about every 10 days with current Arch Linux packages. Its checksum is at [download/latest.sha256](https://www.hyprflux.dev/download/latest.sha256), the release notes are in the [ISO releases](https://github.com/ahmad9059/HyprFlux-ISO/releases/latest), and older versions are on [SourceForge](https://sourceforge.net/projects/hyprflux/files/).
 
 Put the ISO and its `.sha256` file in the same folder and verify the download before you write it to a USB drive of 8 GB or more:
 
