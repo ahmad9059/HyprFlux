@@ -199,9 +199,9 @@ Step 4  Reboot prompt (ask_yes_no)
 
 All package installation now happens ONCE in `base-installer/install-scripts/01-hypr-pkgs.sh`:
 - `hypr_package` + `hypr_package_2` (base ecosystem, from upstream)
-- Merged HyprFlux-required pacman packages (was module 03): foot, lsd, bat, neovim, firefox, tmux, yazi, zoxide, qt6-5compat, google-chrome, npm, plymouth, lazygit, github-cli, networkmanager, power-profiles-daemon
-- Merged default apps (was module 17 optional — now installed unconditionally): alacritty, tldr, obs-studio, vlc, luacheck, luarocks, hyprpicker, obsidian, noto-fonts-emoji, tuned, ttf-noto-nerd, noto-fonts
-- Merged AUR packages (was modules 03/16/17): awww-git, mpvpaper, waybar-git, visual-studio-code-bin, localsend-bin, tuxedo-bin, claude-code, opencode-bin, openai-codex-bin
+- Merged HyprFlux-required pacman packages (was module 03): foot, lsd, bat, neovim, tmux, yazi, zoxide, qt6-5compat, google-chrome, npm, plymouth, lazygit, github-cli, networkmanager, power-profiles-daemon
+- Merged default apps (was module 17 optional — now installed unconditionally): alacritty, tldr, vlc, luacheck, luarocks, hyprpicker, obsidian, noto-fonts-emoji, tuned, ttf-noto-nerd, noto-fonts
+- Merged AUR packages (was modules 03/16/17): awww-git, mpvpaper, waybar-git, localsend-bin, tuxedo-bin, claude-code, opencode-bin, openai-codex-bin
 
 All go through `install_package` (yay — handles pacman + AUR in one pass).
 
@@ -287,8 +287,8 @@ All go through `install_package` (yay — handles pacman + AUR in one pass).
 
 ## 3.17 removed — optional packages merged into base installer (installed unconditionally)
 
-- `install_optional_pacman`: foot, alacritty, lsd, bat, tmux, neovim, tldr, obs-studio, vlc, yazi, luacheck, luarocks, hyprpicker, obsidian, github-cli, noto-fonts-emoji, ttf-noto-nerd, noto-fonts
-- `install_optional_yay`: visual-studio-code-bin, localsend-bin, tuxedo-bin
+- `install_optional_pacman`: foot, alacritty, lsd, bat, tmux, neovim, tldr, vlc, yazi, luacheck, luarocks, hyprpicker, obsidian, github-cli, noto-fonts-emoji, ttf-noto-nerd, noto-fonts
+- `install_optional_yay`: localsend-bin, tuxedo-bin
 - Both ask `ask_yes_no` before installing
 
 ## 3.18 modules/15-monitors.sh (hardware-aware)
@@ -475,9 +475,8 @@ Master-guarded: SUPER+CTRL+D removemaster, SUPER+I addmaster, SUPER+K cycleprev,
 | SUPER+D | rofi drun main menu |
 | SUPER+RETURN | terminal (defaults.term = kitty live) |
 | SUPER+F | file manager (thunar) |
-| SUPER+B | Firefox |
+| SUPER+B | Google Chrome |
 | SUPER+V | clipboard manager |
-| SUPER+C | VS Code (`--ozone-platform=x11`) |
 | SUPER+ALT+O | Obsidian |
 | SUPER+S | Spotify PWA |
 | SUPER+E | Tmuxifier projects |

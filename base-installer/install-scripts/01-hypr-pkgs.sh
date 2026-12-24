@@ -73,14 +73,14 @@ hypr_package_2=(
 
   # ── HyprFlux required (was modules/03-packages.sh — merged here so the
   #    base installer is the SINGLE package step) ──
-  foot lsd bat neovim firefox google-chrome tmux yazi zoxide
+  foot lsd bat neovim google-chrome tmux yazi zoxide
   qt6-5compat npm plymouth lazygit github-cli
   networkmanager power-profiles-daemon
 
   # ── HyprFlux default apps (was modules/17-optional-packages.sh — no
   #    longer optional; everything installs in this one pass) ──
   alacritty tldr
-  obs-studio vlc luacheck luarocks hyprpicker
+  vlc luacheck luarocks hyprpicker
   obsidian tuned
   ttf-noto-nerd
 )
@@ -138,7 +138,7 @@ hypr_aur_package=(
   # installed by module 12-wallpapers. Building awww-git from source requires
   # the full rust toolchain + dav1d + scdoc and is slow/fragile on some machines.
   mpvpaper waybar-git
-  visual-studio-code-bin localsend-bin tuxedo-bin
+  localsend-bin tuxedo-bin
   claude-code opencode-bin openai-codex-bin
 )
 

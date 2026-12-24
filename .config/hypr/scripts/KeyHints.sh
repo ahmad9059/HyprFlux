@@ -32,9 +32,8 @@ GDK_BACKEND=$BACKEND yad \
   "SUPER + RETURN"         "Terminal (kitty)" \
   "SUPER + D"              "App launcher (rofi)" \
   "SUPER + F"              "File manager (thunar)" \
-  "SUPER + B"              "Firefox" \
+  "SUPER + B"              "Google Chrome" \
   "SUPER + V"              "Clipboard manager" \
-  "SUPER + C"              "Visual Studio Code" \
   "SUPER + ALT + O"        "Obsidian" \
   "SUPER + S"              "Spotify" \
   "SUPER + E"              "Tmuxifier projects" \
