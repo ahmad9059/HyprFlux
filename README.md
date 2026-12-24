@@ -128,7 +128,7 @@ Then follow the [ISO installation guide](https://www.hyprflux.dev/general/iso-in
 | --- | --- | --- |
 | **Architecture** | `x86_64` | `x86_64` |
 | **Memory** | 4 GB minimum, 8 GB+ recommended | 4 GB minimum, 8 GB+ recommended |
-| **Storage** | 25 GiB disk, plus swap | 10 GB minimum free space |
+| **Storage** | 25 GiB disk, plus swap | 25 GB free space |
 | **Network** | not needed | active internet connection |
 | **Also needed** | USB drive of 8 GB or more | user with `sudo`, `curl`, and `git` |
 
