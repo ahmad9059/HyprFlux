@@ -488,7 +488,7 @@ Master-guarded: SUPER+CTRL+D removemaster, SUPER+I addmaster, SUPER+K cycleprev,
 | SUPER+E | Tmuxifier projects |
 | SUPER+G | GitRepoClone |
 | SUPER+SHIFT+H | KeyHints cheat sheet |
-| SUPER+SHIFT+R | Refresh waybar/swaync/rofi |
+| SUPER+SHIFT+R | Reload Waybar and SwayNC |
 | SUPER+SHIFT+O | toggle blur |
 | SUPER+SHIFT+G | GameMode toggle |
 | SUPER+SHIFT+T | toggle tuned daemon |
@@ -729,7 +729,7 @@ Sub-configs (each for a script):
 | MonitorProfiles.sh | apply saved monitor profiles via rofi |
 | Polkit.sh | first available polkit agent (lxsession-gtk/kde/gnome…) |
 | PortalHyprland.sh | manual xdg-desktop-portal-hyprland start |
-| Refresh.sh / RefreshNoWaybar.sh | restart waybar (config+style), swaync, rofi, wallpapers |
+| Refresh.sh / RefreshNoWaybar.sh | `Refresh.sh` reloads Waybar and SwayNC, or starts them if they are not running; `RefreshNoWaybar.sh` reloads SwayNC and the wallpaper preview |
 | RofiEmoji.sh | emoji picker (self-extracting emoji data; `bash -n` false-positive) |
 | ScreenShot.sh | grim/slurp/swappy screenshots (now/area/in5/in10/active/swappy) |
 | Sounds.sh | system sounds via canberra |

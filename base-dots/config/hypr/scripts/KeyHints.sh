@@ -103,7 +103,7 @@ GDK_BACKEND=$BACKEND yad \
   "SUPER + SHIFT + G"      "Game mode toggle" \
   "SUPER + SHIFT + O"      "Toggle blur settings" \
   "SUPER + SHIFT + L"      "Cycle layout (Dwindle/Master/Scrolling)" \
-  "SUPER + SHIFT + R"      "Refresh waybar, swaync, rofi" \
+  "SUPER + SHIFT + R"      "Reload waybar and swaync" \
   "SUPER + SHIFT + W"      "Select wallpaper" \
   "SUPER + CTRL + W"       "Wallpaper effects" \
   "CTRL + ALT + W"         "Random wallpaper" \

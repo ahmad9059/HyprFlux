@@ -35,7 +35,7 @@ hl.bind(mainMod .. " + G", hl.dsp.exec_cmd(UserScripts .. "/GitRepoClone.sh"), {
 
 -- FEATURES / EXTRAS
 hl.bind(mainMod .. " + SHIFT + H", hl.dsp.exec_cmd(scriptsDir .. "/KeyHints.sh"), { description = "Help / cheat sheet" })
-hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd(scriptsDir .. "/Refresh.sh"), { description = "Refresh waybar, swaync, rofi" })
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd(scriptsDir .. "/Refresh.sh"), { description = "Reload waybar and swaync" })
 hl.bind(mainMod .. " + SHIFT + O", hl.dsp.exec_cmd(scriptsDir .. "/ChangeBlur.sh"), { description = "Toggle blur settings" })
 hl.bind(mainMod .. " + SHIFT + G", hl.dsp.exec_cmd(scriptsDir .. "/GameMode.sh"), { description = "Toggle animations ON/OFF" })
 hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd(UserScripts .. "/Toggle-tuned.sh"), { description = "Toggle tuned daemon" })
