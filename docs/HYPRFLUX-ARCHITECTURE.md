@@ -169,7 +169,7 @@ Step 4  Reboot prompt (ask_yes_no)
 | `CUSTOM_WAYBAR_LAYOUT` | `~/.config/waybar/configs/[TOP] Default Laptop` | source layout |
 | `SDDM_THEME_NAME/SOURCE/DEST/CONF` | HyprFlux-sddm-theme, `utilities/…`, `/usr/share/sddm/themes/…`, `/etc/sddm.conf` | SDDM |
 | `GRUB_THEME_ARCHIVE/DIR` | `utilities/HyprFlux-1080p.tar.xz`, `/tmp/hyprflux-grub` | GRUB |
-| `DESKTOP_DIR/ICON_DIR/BROWSER/WEBAPPS_CONF` | `~/.local/share/applications`, `~/.local/share/icons/apps`, `chromium`, `config/webapps.conf` | webapps |
+| `DESKTOP_DIR/ICON_DIR/BROWSER/WEBAPPS_CONF` | `~/.local/share/applications`, `~/.local/share/icons/apps`, `google-chrome-stable`, `config/webapps.conf` | webapps |
 | `AI_TOOLS_AUR_PACKAGES` | `claude-code opencode-bin openai-codex-bin` | AI tools |
 | `WALLPAPER_REPO/DIR` | `wallpapers-bank`, `~/Pictures/wallpapers` | wallpapers |
 | `PLYMOUTH_*` | `utilities/hyprflux-plymouth.tar.xz`, name `hyprflux` | plymouth |
@@ -199,9 +199,9 @@ Step 4  Reboot prompt (ask_yes_no)
 
 All package installation now happens ONCE in `base-installer/install-scripts/01-hypr-pkgs.sh`:
 - `hypr_package` + `hypr_package_2` (base ecosystem, from upstream)
-- Merged HyprFlux-required pacman packages (was module 03): foot, lsd, bat, neovim, firefox, tmux, yazi, zoxide, qt6-5compat, chromium, npm, plymouth, rclone, lazygit, github-cli, networkmanager, power-profiles-daemon
+- Merged HyprFlux-required pacman packages (was module 03): foot, lsd, bat, neovim, firefox, tmux, yazi, zoxide, qt6-5compat, google-chrome, npm, plymouth, lazygit, github-cli, networkmanager, power-profiles-daemon
 - Merged default apps (was module 17 optional — now installed unconditionally): alacritty, tldr, obs-studio, vlc, luacheck, luarocks, hyprpicker, obsidian, noto-fonts-emoji, tuned, ttf-noto-nerd, noto-fonts
-- Merged AUR packages (was modules 03/16/17): awww-git, mpvpaper, waybar-git, visual-studio-code-bin, 64gram-desktop-bin, vesktop, foliate, localsend-bin, tuxedo-bin, claude-code, opencode-bin, openai-codex-bin
+- Merged AUR packages (was modules 03/16/17): awww-git, mpvpaper, waybar-git, visual-studio-code-bin, localsend-bin, tuxedo-bin, claude-code, opencode-bin, openai-codex-bin
 
 All go through `install_package` (yay — handles pacman + AUR in one pass).
 
@@ -272,7 +272,7 @@ All go through `install_package` (yay — handles pacman + AUR in one pass).
 
 - Reads `config/webapps.conf` lines: `Name|URL|IconName`
 - `_download_icon()`: tries Homarr CDN (`cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/<name>[-light|-dark].png`), then Google S2 favicon API, then direct `favicon.ico`; validates with `file --mime-type`
-- `_make_desktop_entry()`: writes `~/.local/share/applications/<icon>.desktop` with `Exec=chromium --new-window --ozone-platform=wayland --app=<url>`
+- `_make_desktop_entry()`: writes `~/.local/share/applications/<icon>.desktop` with `Exec=google-chrome-stable --new-window --ozone-platform=wayland --app=<url>`
 - Default webapps: Netflix, WhatsApp, ChatGPT, YouTube, GitHub
 
 ## 3.15 modules/14-bibata.sh
@@ -288,7 +288,7 @@ All go through `install_package` (yay — handles pacman + AUR in one pass).
 ## 3.17 removed — optional packages merged into base installer (installed unconditionally)
 
 - `install_optional_pacman`: foot, alacritty, lsd, bat, tmux, neovim, tldr, obs-studio, vlc, yazi, luacheck, luarocks, hyprpicker, obsidian, github-cli, noto-fonts-emoji, ttf-noto-nerd, noto-fonts
-- `install_optional_yay`: visual-studio-code-bin, 64gram-desktop-bin, vesktop, foliate, localsend-bin, tuxedo-bin
+- `install_optional_yay`: visual-studio-code-bin, localsend-bin, tuxedo-bin
 - Both ask `ask_yes_no` before installing
 
 ## 3.18 modules/15-monitors.sh (hardware-aware)
@@ -475,16 +475,11 @@ Master-guarded: SUPER+CTRL+D removemaster, SUPER+I addmaster, SUPER+K cycleprev,
 | SUPER+D | rofi drun main menu |
 | SUPER+RETURN | terminal (defaults.term = kitty live) |
 | SUPER+F | file manager (thunar) |
-| SUPER+ALT+K | Kdenlive |
 | SUPER+B | Firefox |
-| SUPER+R | Foliate ebook reader |
 | SUPER+V | clipboard manager |
 | SUPER+C | VS Code (`--ozone-platform=x11`) |
 | SUPER+ALT+O | Obsidian |
 | SUPER+S | Spotify PWA |
-| SUPER+X | Vesktop |
-| SUPER+T | Telegram (64gram) |
-| SUPER+M | Free Download Manager |
 | SUPER+E | Tmuxifier projects |
 | SUPER+G | GitRepoClone |
 | SUPER+SHIFT+H | KeyHints cheat sheet |
@@ -531,7 +526,7 @@ ASUS-laptop-specific (ASUS ROG):
 | email tags | 2 |
 | project tags | 3 |
 | screenshare tag | 1 |
-| IM tags | discord/vesktop/telegram/64gram/slack (6) |
+| IM tags | discord/telegram/slack (6) |
 | game tags | steam/lutris/heroic |
 | gamestore tags | 3 |
 | file-manager tags | thunar/nemo/nautilus |
@@ -546,7 +541,7 @@ ASUS-laptop-specific (ASUS ROG):
 | idle inhibit | 1 |
 | workspace rules | 9 (VSCode→1, chrome-for-testing→6, browsers→2, files→3, IM→4, games→6, VMs→9, obsidian→10) |
 | silent workspace | 3 |
-| float rules | 18 (calculators, download managers, auth dialogs, steam popups, fdm, proton-auth, windscribe) |
+| float rules | 17 (calculators, download managers, auth dialogs, steam popups, proton-auth, windscribe) |
 | float popups/dialogs | 7 (auth, codium, heroic, steam, add-folder, save-as, open-files, SDDM background yad) |
 | opacity rules | 4 (terminal tag 0.8/0.7, gedit, deluge, seahorse) |
 
@@ -1257,7 +1252,7 @@ Merged into the HyprFlux repo (2026-08-25) at `base-dots/`. Its `copy.sh` remain
 - GTK: HyprFlux-Compact theme, Papirus-Dark cyan icons, Future-black + Bibata cursors
 - Chaotic-AUR + yay; AI tools (claude-code, opencode-bin, openai-codex-bin)
 - Neovim (Lazy/Mason), tmux+tmuxifier, zsh+oh-my-zsh (refined theme)
-- Chromium PWAs (Netflix/WhatsApp/ChatGPT/YouTube/GitHub), wallpapers-bank
+- Google Chrome PWAs (Netflix/WhatsApp/ChatGPT/YouTube/GitHub), wallpapers-bank
 - Auto-detected monitor config (monitors.lua + profiles)
 - Backup of prior dotfiles in ~/dotfiles_backup; all logs in ~/HyprFlux/logs/
 

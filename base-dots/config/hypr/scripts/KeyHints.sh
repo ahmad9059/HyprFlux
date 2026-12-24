@@ -33,15 +33,10 @@ GDK_BACKEND=$BACKEND yad \
   "SUPER + D"              "App launcher (rofi)" \
   "SUPER + F"              "File manager (thunar)" \
   "SUPER + B"              "Firefox" \
-  "SUPER + ALT + K"        "Kdenlive" \
-  "SUPER + R"              "Foliate (ebook reader)" \
   "SUPER + V"              "Clipboard manager" \
   "SUPER + C"              "Visual Studio Code" \
   "SUPER + ALT + O"        "Obsidian" \
   "SUPER + S"              "Spotify" \
-  "SUPER + X"              "Vesktop (Discord)" \
-  "SUPER + T"              "Telegram" \
-  "SUPER + M"              "Free Download Manager" \
   "SUPER + E"              "Tmuxifier projects" \
   "" "" \
   "═════ WINDOWS ═════" "" \

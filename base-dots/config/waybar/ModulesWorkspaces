@@ -190,8 +190,8 @@
 		"class<eu.betterbird.Betterbird>": " ",
 		"title<.*gmail.*>": "󰊫 ",
 
-		"class<[Tt]elegram-desktop|org.telegram.desktop|io.github.tdesktop_x64.TDesktop>": " ",
-		"class<discord|[Ww]ebcord|Vesktop>": " ",
+		"class<[Tt]elegram-desktop|org.telegram.desktop>": " ",
+		"class<discord|[Ww]ebcord>": " ",
 		"title<.*whatsapp.*>": " ",
 		"title<.*zapzap.*>": " ",
 		"title<.*messenger.*>": " ",

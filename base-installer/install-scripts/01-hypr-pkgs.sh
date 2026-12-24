@@ -74,7 +74,7 @@ hypr_package_2=(
   # ── HyprFlux required (was modules/03-packages.sh — merged here so the
   #    base installer is the SINGLE package step) ──
   foot lsd bat neovim firefox google-chrome tmux yazi zoxide
-  qt6-5compat npm plymouth rclone lazygit github-cli
+  qt6-5compat npm plymouth lazygit github-cli
   networkmanager power-profiles-daemon
 
   # ── HyprFlux default apps (was modules/17-optional-packages.sh — no
@@ -83,7 +83,6 @@ hypr_package_2=(
   obs-studio vlc luacheck luarocks hyprpicker
   obsidian tuned
   ttf-noto-nerd
-  kdenlive
 )
 
 # List of packages to uninstall as it conflicts some packages
@@ -139,10 +138,8 @@ hypr_aur_package=(
   # installed by module 12-wallpapers. Building awww-git from source requires
   # the full rust toolchain + dav1d + scdoc and is slow/fragile on some machines.
   mpvpaper waybar-git
-  visual-studio-code-bin 64gram-desktop-bin vesktop
-  foliate localsend-bin tuxedo-bin
+  visual-studio-code-bin localsend-bin tuxedo-bin
   claude-code opencode-bin openai-codex-bin
-  freedownloadmanager
 )
 
 # Installation of main components — BATCHED into one transaction for speed
@@ -153,12 +150,12 @@ install_package_batch "$LOG" "${hypr_package[@]}" "${hypr_package_2[@]}" "${Extr
   || { echo "${WARN} Batch install had failures — retrying individually."; 
        for PKG1 in "${hypr_package[@]}" "${hypr_package_2[@]}" "${Extra[@]}"; do install_package "$PKG1" "$LOG"; done; }
 
-# ── Build tools for source-built AUR packages (awww-git, waybar-git, mpvpaper) ──
+# ── Build tools for source-built AUR packages (waybar-git, mpvpaper) ──
 # These are makedepends that makepkg needs; installing them up-front avoids
 # slow/failed source builds on machines without a full toolchain.
 printf "\n%s - Installing ${SKY_BLUE}AUR build tools${RESET} (batched) .... \n" "${NOTE}"
-install_package_batch "$LOG" cmake meson ninja scdoc rust dav1d catch2 \
-  || { for _bt in cmake meson ninja scdoc rust dav1d catch2; do install_package "$_bt" "$LOG"; done; }
+install_package_batch "$LOG" cmake meson ninja scdoc dav1d catch2 \
+  || { for _bt in cmake meson ninja scdoc dav1d catch2; do install_package "$_bt" "$LOG"; done; }
 unset _bt
 
 printf "\n%s - Installing ${SKY_BLUE}HyprFlux AUR packages${RESET} .... \n" "${NOTE}"

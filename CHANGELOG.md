@@ -2,6 +2,13 @@
 
 All notable HyprFlux changes are documented here.
 
+## [Unreleased]
+
+- Removed Kdenlive, 64gram, Foliate, Vesktop, Rust, Chromium, rclone and Free
+  Download Manager from the installation, with their key bindings and file
+  associations. Existing installations keep them.
+- Wallpapers are installed without their Git history.
+
 ## [2.0.0] - 2026-12-23
 
 The HyprFlux ISO now installs a complete, prebuilt system offline. See the

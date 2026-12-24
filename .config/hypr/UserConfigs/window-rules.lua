@@ -156,7 +156,7 @@ hl.window_rule({
 hl.window_rule({
     name = "windowrule-22",
     tag = "+im",
-    match = { class = "^(org.telegram.desktop|io.github.tdesktop_x64.TDesktop)$" },
+    match = { class = "^(org.telegram.desktop)$" },
 })
 
 hl.window_rule({
@@ -559,12 +559,6 @@ hl.window_rule({
 
 -- hl.window_rule({ match = { class = "^([Ww]hatsapp-for-linux|ZapZap|com.rtosta.zapzap)$" }, float = true })
 -- hl.window_rule({ match = { title = "^(Firefox)$" }, float = true })
-hl.window_rule({
-    name = "windowrule-82",
-    float = true,
-    match = { class = "^(fdm|freedownloadmanager)$" },
-})
-
 hl.window_rule({
     name = "windowrule-83",
     float = true,

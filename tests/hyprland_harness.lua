@@ -49,7 +49,9 @@ assert(not binds["CODE:164"], "evdev code is not an XKB keycode")
 assert(not binds["CODE:172"], "would duplicate XF86AudioPlay")
 assert(binds["XF86AUDIOPLAY"] and binds["XF86AUDIOPAUSE"])
 assert(binds["SUPER+SHIFT+P"].action.options == "hyprpicker -a")
-assert(binds["SUPER+ALT+K"].action.options == "kdenlive")
+for _, key in ipairs({"SUPER+ALT+K", "SUPER+R", "SUPER+X", "SUPER+T", "SUPER+M"}) do
+    assert(not binds[key], key .. " would start an application that is not installed")
+end
 assert(binds["SUPER+ALT+O"].action.options:find("obsidian", 1, true))
 assert(binds["SUPER+CTRL+W"].action.options:find("WallpaperEffects.sh", 1, true))
 assert(binds["SUPER+SHIFT+W"].action.options:find("WallpaperSelect.sh", 1, true))

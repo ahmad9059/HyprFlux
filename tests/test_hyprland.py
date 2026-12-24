@@ -61,23 +61,6 @@ class HyprlandTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertRegex(result.stdout, r'^hl\.dsp\.dpms\(\{ action = "(?:on|off)" \}\)$')
 
-    def test_telegram_launches_only_the_available_preferred_client(self):
-        text = (HYPR / 'UserConfigs/user-keybinds.lua').read_text()
-        command = re.search(r'hl\.dsp\.exec_cmd\("([^"]+)"\), \{ description = "Telegram"', text)[1]
-        for preferred in (True, False):
-            with tempfile.TemporaryDirectory() as temp:
-                directory = Path(temp)
-                for name in ('64gram-desktop', 'telegram-desktop'):
-                    if name == '64gram-desktop' and not preferred:
-                        continue
-                    client = directory / name
-                    client.write_text('#!/bin/sh\nprintf "%s" "' + name + '"\n')
-                    client.chmod(0o755)
-                result = subprocess.run(['/bin/sh', '-c', command], text=True,
-                                        capture_output=True, env={**os.environ, 'PATH': temp})
-                self.assertEqual(result.returncode, 0, result.stderr)
-                self.assertEqual(result.stdout, '64gram-desktop' if preferred else 'telegram-desktop')
-
     def test_dispatcher_moves_never_embed_silent_in_workspace(self):
         for name in ('configs/keybinds.lua', 'scripts/Dropterminal.sh'):
             for line in (HYPR / name).read_text().splitlines():

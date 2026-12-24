@@ -18,6 +18,8 @@ fi
 
 # BUG FIX: max 5 retries instead of infinite loop
 if clone_with_retry "$_wallpaper_repo" "$_wallpaper_dir" 5 "--depth=1"; then
+  # The history is as large as the pictures and nothing uses it.
+  rm -rf "${_wallpaper_dir:?}/.git"
   log_ok "Wallpapers cloned successfully to $_wallpaper_dir"
 else
   log_warn "Failed to clone wallpapers after 5 attempts. You can clone them manually later."

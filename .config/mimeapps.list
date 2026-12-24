@@ -1,8 +1,6 @@
 [Default Applications]
 inode/directory=thunar.desktop
 application/x-wayland-gnome-saved-search=thunar.desktop
-x-scheme-handler/tonsite=io.github.tdesktop_x64.TDesktop.desktop
-x-scheme-handler/fdm=freedownloadmanager_fdm_up.desktop
 application/pdf=firefox.desktop
 image/jpeg=org.gnome.Loupe.desktop;swappy.desktop;
 image/png=org.gnome.Loupe.desktop
@@ -17,7 +15,6 @@ x-scheme-handler/http=firefox.desktop
 x-scheme-handler/https=firefox.desktop
 x-scheme-handler/about=firefox.desktop
 x-scheme-handler/unknown=firefox.desktop
-x-scheme-handler/discord=vesktop.desktop
 application/x-shellscript=code.desktop
 x-scheme-handler/chrome=firefox.desktop
 application/x-extension-htm=firefox.desktop
@@ -26,14 +23,11 @@ application/x-extension-shtml=firefox.desktop
 application/xhtml+xml=firefox.desktop
 application/x-extension-xhtml=firefox.desktop
 application/x-extension-xht=firefox.desktop
-x-scheme-handler/magnet=freedownloadmanager_magnet_up.desktop
-application/x-bittorrent=freedownloadmanager_torrent.desktop
 inode/symlink=org.xfce.mousepad.desktop
 
 [Added Associations]
 text/markdown=org.xfce.mousepad.desktop;
 text/plain=org.xfce.mousepad.desktop;
-x-scheme-handler/tonsite=io.github.tdesktop_x64.TDesktop.desktop;
 application/schema+json=org.xfce.mousepad.desktop;
 text/css=org.xfce.mousepad.desktop;nvim.desktop;code.desktop;
 video/mp4=vlc.desktop;
