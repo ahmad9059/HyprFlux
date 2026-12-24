@@ -9,7 +9,7 @@
 [![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=flat-square&logo=arch-linux&logoColor=fff)](https://archlinux.org/)
 [![Hyprland](https://img.shields.io/badge/Hyprland-00D9FF?style=flat-square&logo=wayland&logoColor=fff)](https://hyprland.org/)
 [![Shell Script](https://img.shields.io/badge/Shell_Script-121011?style=flat-square&logo=gnu-bash&logoColor=white)](https://www.gnu.org/software/bash/)
-[![Latest Release](https://img.shields.io/github/v/release/ahmad9059/HyprFlux?style=flat-square)](https://github.com/ahmad9059/HyprFlux/releases/latest)
+[![Latest ISO](https://img.shields.io/github/v/release/ahmad9059/HyprFlux-ISO?style=flat-square&label=ISO)](https://github.com/ahmad9059/HyprFlux-ISO/releases/latest)
 [![GitHub stars](https://img.shields.io/github/stars/ahmad9059/HyprFlux?style=flat-square&logo=github)](https://github.com/ahmad9059/HyprFlux/stargazers)
 [![GitHub forks](https://img.shields.io/github/forks/ahmad9059/HyprFlux?style=flat-square&logo=github)](https://github.com/ahmad9059/HyprFlux/network/members)
 
@@ -20,7 +20,7 @@ _live ISO, installer, boot experience, login flow, theming, tooling, and a maint
 
 <br/>
 
-[Quick Install](#quick-installation) &nbsp;•&nbsp; [Screenshots](#screenshots) &nbsp;•&nbsp; [Features](#features) &nbsp;•&nbsp; [Project Scope](#project-scope) &nbsp;•&nbsp; [Documentation](https://hyprflux.dev/general/installation) &nbsp;•&nbsp; [Contributing](#contributing)
+[Download ISO](https://www.hyprflux.dev/general/download) &nbsp;•&nbsp; [Quick Install](#quick-installation) &nbsp;•&nbsp; [Screenshots](#screenshots) &nbsp;•&nbsp; [Features](#features) &nbsp;•&nbsp; [Project Scope](#project-scope) &nbsp;•&nbsp; [Documentation](https://hyprflux.dev/general/installation) &nbsp;•&nbsp; [Contributing](#contributing)
 
 </div>
 
@@ -35,7 +35,7 @@ Today, HyprFlux covers the full desktop stack:
 - the **live ISO layer**: a custom `archiso`-based image with HyprFlux branding, boot assets, and TUI installation flow
 - the **desktop environment layer**: Hyprland, Waybar, Rofi, Kitty, Zsh, Tmux, Neovim, scripts, keybinds, and workflow customization
 
-The goal is simple: start from a fresh Arch installation and end up with a polished, consistent, production-ready Hyprland system without piecing everything together manually.
+The goal is simple: start from an empty disk or a fresh Arch installation and end up with a polished, consistent, production-ready Hyprland system without piecing everything together manually.
 
 ## Project Scope
 
@@ -53,29 +53,27 @@ The result is a cohesive operating-system-level experience that carries the same
 
 ## HyprFlux ISO
 
-HyprFlux now includes a dedicated live ISO project as part of the wider platform direction.
+The [HyprFlux ISO](https://github.com/ahmad9059/HyprFlux-ISO) installs the complete desktop on an empty computer. It contains the finished system, so the installer copies it to the disk instead of downloading packages.
 
-The ISO is built on top of `archiso` and is designed to boot directly into a branded text-based installer that prepares a full HyprFlux system from a fresh machine.
+- **Offline**: no internet connection is needed during the installation
+- **Fast**: about one minute in virtual machines on an SSD, longer from a slow USB drive
+- **Graphics drivers included**: NVIDIA, AMD, and Intel drivers are on the ISO and are selected for your hardware
+- **UEFI and legacy BIOS** boot on `x86_64`
+- **Automatic or manual partitioning** in a text installer with one question per screen
 
-Current ISO capabilities include:
+### Download
 
-- `x86_64` Arch Linux live image built with `archiso`
-- both **UEFI** and **legacy BIOS** boot support
-- a centered HyprFlux TUI installer launched automatically on `tty1`
-- automatic and manual partitioning modes
-- online installation flow with target-system provisioning
-- QEMU test tooling and CI-based ISO builds
+**[Download HyprFlux ISO v2.0.0](https://downloads.sourceforge.net/project/hyprflux/v2.0.0/hyprflux-2026.12.22-x86_64.iso)** (4.7 GB)
 
-Download the latest production ISO and its SHA256 checksum from the
-[HyprFlux releases page](https://github.com/ahmad9059/HyprFlux/releases/latest).
+The [download page](https://www.hyprflux.dev/general/download) always has the current version. The checksum and the release notes are in the [ISO releases](https://github.com/ahmad9059/HyprFlux-ISO/releases/latest), and older versions are on [SourceForge](https://sourceforge.net/projects/hyprflux/files/).
 
-Verify the download before writing it to USB:
+Put the ISO and its `.sha256` file in the same folder and verify the download before you write it to a USB drive of 8 GB or more:
 
 ```bash
 sha256sum -c hyprflux-*.iso.sha256
 ```
 
-In this repository, the ISO work currently lives under `references/Hyprflux-ISO/` as a companion project reference while the main HyprFlux repository continues to own the desktop stack, assets, modules, and platform layer.
+Then follow the [ISO installation guide](https://www.hyprflux.dev/general/iso-installation).
 
 ## Screenshots
 
@@ -98,6 +96,7 @@ In this repository, the ISO work currently lives under `references/Hyprflux-ISO/
 
 - **Custom Arch ISO**: branded `archiso` image for installing HyprFlux from scratch
 - **TUI installer**: guided installation flow with live progress output
+- **Offline ISO installation**: a complete, prebuilt system with graphics drivers
 - **Automated install flow**: modular setup with sane defaults and minimal manual work
 - **Custom boot experience**: branded GRUB, Plymouth, and SDDM integration
 - **System theming**: GTK, icons, cursors, wallpapers, and desktop-wide visual consistency
@@ -114,7 +113,7 @@ In this repository, the ISO work currently lives under `references/Hyprflux-ISO/
 
 - **[Neovim](https://neovim.io/)** with a separate maintained config
 - **[Tmux](https://github.com/tmux/tmux)** and **[Zsh](https://www.zsh.org/)** preconfigured for daily work
-- **AI tooling support** via AUR packages such as Claude Code, OpenAI Codex, Gemini CLI, and OpenCode
+- **AI tooling support** via AUR packages such as Claude Code, OpenAI Codex, and OpenCode
 - **Web apps and utilities** pre-integrated for modern workflows
 
 ### Design Direction
@@ -125,35 +124,29 @@ In this repository, the ISO work currently lives under `references/Hyprflux-ISO/
 
 ## Requirements
 
-### System Requirements
-
-- **Base**: Arch Linux
-- **Architecture**: `x86_64`
-- **Memory**: 4 GB minimum, 8 GB+ recommended
-- **Storage**: 10 GB minimum free space
-- **Network**: active internet connection for package installation
-
-### Recommended Starting Point
-
-- fresh Arch Linux installation
-- working internet connection
-- user account with `sudo` privileges
-- basic tools available: `curl`, `git`, `sudo`
+| | HyprFlux ISO | Existing Arch Linux |
+| --- | --- | --- |
+| **Architecture** | `x86_64` | `x86_64` |
+| **Memory** | 4 GB minimum, 8 GB+ recommended | 4 GB minimum, 8 GB+ recommended |
+| **Storage** | 25 GiB disk, plus swap | 10 GB minimum free space |
+| **Network** | not needed | active internet connection |
+| **Also needed** | USB drive of 8 GB or more | user with `sudo`, `curl`, and `git` |
 
 ## Quick Installation
 
-### One-Line Install
+HyprFlux has two installation paths.
+
+### New computer: use the ISO
+
+Download the [HyprFlux ISO](#hyprflux-iso) and boot it from a USB drive. It installs Arch Linux and HyprFlux offline.
+
+### Existing Arch Linux: one-line install
 
 ```bash
 sh <(curl -fsSL https://hyprflux.dev/install)
 ```
 
-### Installation Paths
-
-HyprFlux currently supports two platform entry points:
-
-- **direct install script** for users starting from an existing Arch Linux install
-- **HyprFlux ISO workflow** for a full live-image-based installation path
+This path downloads the packages and needs an internet connection.
 
 ### What the installer does
 
@@ -181,7 +174,7 @@ Useful locations:
 - **Themes**: `~/.themes/`
 - **Icons and cursors**: `~/.icons/`
 - **Wallpapers**: `~/Pictures/wallpapers/`
-- **Backup**: `~/dotfiles_backup/`
+- **Backup**: `~/dotfiles_backup/` (one-line install only)
 
 ## Repository Layout
 
@@ -195,7 +188,6 @@ HyprFlux/
 ├── lib/             # Shared install helpers
 ├── modules/         # Modular install and setup steps
 ├── review/          # Screenshots and branding assets for the repo
-├── references/      # Companion and upstream reference repositories, including ISO work
 ├── scripts/         # Installer helper scripts
 ├── utilities/       # Themes, archives, logos, cursors, boot assets
 └── .config/         # Maintained HyprFlux desktop environment files
@@ -208,16 +200,18 @@ HyprFlux/
 - `modules/` - feature-specific setup units such as GTK, SDDM, Plymouth, cursors, and monitors (all packages installed once by the base installer)
 - `base-installer/` - merged base installer (formerly the separate Arch-Hyprland repo — no longer cloned at install time)
 - `base-dots/` - merged base dotfiles (formerly the separate Hyprland-Dots repo — no longer cloned at install time)
-- `references/Hyprflux-ISO/` - companion ISO project reference built on `archiso`
 - `.config/hypr/` - Hyprland configs, scripts, monitor profiles, and user overrides
 - `.config/waybar/` - layouts, modules, and styling
 - `.config/rofi/` - launcher and menu themes
 - `.themes/HyprFlux-Compact/` - HyprFlux GTK theme
 - `utilities/` - bundled assets used during installation
+- [HyprFlux-ISO](https://github.com/ahmad9059/HyprFlux-ISO) - separate repository that builds the ISO from this one
 
 ## Documentation
 
 - Website: [https://hyprflux.dev](https://hyprflux.dev)
+- Download: [https://www.hyprflux.dev/general/download](https://www.hyprflux.dev/general/download)
+- ISO guide: [https://www.hyprflux.dev/general/iso-installation](https://www.hyprflux.dev/general/iso-installation)
 - Installation docs: [https://hyprflux.dev/general/installation](https://hyprflux.dev/general/installation)
 - Issues: [https://github.com/ahmad9059/HyprFlux/issues](https://github.com/ahmad9059/HyprFlux/issues)
 

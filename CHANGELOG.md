@@ -2,6 +2,20 @@
 
 All notable HyprFlux changes are documented here.
 
+## [2.0.0] - 2026-12-23
+
+The HyprFlux ISO now installs a complete, prebuilt system offline. See the
+[release notes](https://www.hyprflux.dev/blog/release-v2.0.0).
+
+- Installs in about one minute in virtual machines on an SSD, without internet.
+- Includes NVIDIA, AMD and Intel graphics drivers and selects them for the
+  detected hardware.
+- New ISO installer with one question per screen and a final review.
+- Redesigned Wlogout, with sleep actions that follow the system policy.
+- Improved Waybar, SwayNC and the Rofi menus.
+- Themed Qt applications with Kvantum and Catppuccin Mocha.
+- Changed the web apps from Chromium to Google Chrome.
+
 ## [1.5.0] - 2026-09-09
 
 HyprFlux 1.5.0 is a production-focused platform release spanning the desktop,
@@ -67,4 +81,5 @@ installer, live ISO, boot experience, hardware setup, and project tooling.
 - Quickshell and AGS configuration is no longer part of the default desktop.
 - A fresh installation is recommended for the cleanest 1.5.0 experience.
 
+[2.0.0]: https://github.com/ahmad9059/HyprFlux-ISO/releases/tag/v2.0.0
 [1.5.0]: https://github.com/ahmad9059/HyprFlux/releases/tag/v1.5.0
