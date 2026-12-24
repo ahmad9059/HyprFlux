@@ -63,7 +63,7 @@ The [HyprFlux ISO](https://github.com/ahmad9059/HyprFlux-ISO) installs the compl
 
 ### Download
 
-**[Download HyprFlux ISO v2.0.0](https://downloads.sourceforge.net/project/hyprflux/v2.0.0/hyprflux-2026.12.22-x86_64.iso)** (4.7 GB)
+**[Download HyprFlux ISO v2.0.0](https://www.hyprflux.dev/v2.0.0/hyprflux-2026.12.22-x86_64.iso)** (4.7 GB)
 
 The [download page](https://www.hyprflux.dev/general/download) always has the current version. The checksum and the release notes are in the [ISO releases](https://github.com/ahmad9059/HyprFlux-ISO/releases/latest), and older versions are on [SourceForge](https://sourceforge.net/projects/hyprflux/files/).
 
