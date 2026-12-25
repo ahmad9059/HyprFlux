@@ -15,12 +15,21 @@
 
 <br/>
 
-_HyprFlux is an Arch Linux desktop operating system built around Hyprland -_
-_live ISO, installer, boot experience, login flow, theming, tooling, and a maintained desktop environment in one project._
+**A complete, themed Hyprland desktop on Arch Linux**
+
+The ISO holds the finished system, so it installs quickly and without an internet connection.
 
 <br/>
 
-[Download ISO](https://www.hyprflux.dev/general/download) &nbsp;•&nbsp; [Quick Install](#quick-installation) &nbsp;•&nbsp; [Screenshots](#screenshots) &nbsp;•&nbsp; [Features](#features) &nbsp;•&nbsp; [Project Scope](#project-scope) &nbsp;•&nbsp; [Documentation](https://hyprflux.dev/general/installation) &nbsp;•&nbsp; [Contributing](#contributing)
+[![Download ISO](https://img.shields.io/badge/Download_ISO-41D1FF?style=for-the-badge&logo=archlinux&logoColor=06121A)](https://www.hyprflux.dev/download/latest)
+&nbsp;
+[![Quick start](https://img.shields.io/badge/Quick_start-2A2B3D?style=for-the-badge)](https://www.hyprflux.dev/general/quickstart)
+
+[Checksum and mirrors](https://www.hyprflux.dev/general/download)
+
+<br/>
+
+[Quick Install](#quick-installation) &nbsp;•&nbsp; [Screenshots](#screenshots) &nbsp;•&nbsp; [Features](#features) &nbsp;•&nbsp; [Project Scope](#project-scope) &nbsp;•&nbsp; [Documentation](https://hyprflux.dev/general/installation) &nbsp;•&nbsp; [Contributing](#contributing)
 
 </div>
 
@@ -63,9 +72,9 @@ The [HyprFlux ISO](https://github.com/ahmad9059/HyprFlux-ISO) installs the compl
 
 ### Download
 
-**[Download HyprFlux ISO v2.0.0](https://www.hyprflux.dev/download/latest)**
+[![Download HyprFlux ISO](https://img.shields.io/badge/Download_HyprFlux_ISO-41D1FF?style=for-the-badge&logo=archlinux&logoColor=06121A)](https://www.hyprflux.dev/download/latest)
 
-The [download page](https://www.hyprflux.dev/general/download) always has the current version. The ISO is rebuilt after changes and about every 10 days with current Arch Linux packages. Its checksum is at [download/latest.sha256](https://www.hyprflux.dev/download/latest.sha256), the release notes are in the [ISO releases](https://github.com/ahmad9059/HyprFlux-ISO/releases/latest), and older versions are on [SourceForge](https://sourceforge.net/projects/hyprflux/files/).
+The [download page](https://www.hyprflux.dev/general/download) always has the current version. The ISO is rebuilt after changes and about every 10 days with current Arch Linux packages. Its checksum is at [download/latest.sha256](https://www.hyprflux.dev/download/latest.sha256), the release notes are in the [ISO releases](https://github.com/ahmad9059/HyprFlux-ISO/releases/latest), and a mirror with older versions is on [SourceForge](https://sourceforge.net/projects/hyprflux/files/).
 
 Put the ISO and its `.sha256` file in the same folder and verify the download before you write it to a USB drive of 8 GB or more:
 
