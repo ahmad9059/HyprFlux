@@ -93,7 +93,7 @@ Then follow the [ISO installation guide](https://www.hyprflux.dev/general/iso-in
 | ![Screenshot 0](review/0.webp) | ![Screenshot 1](review/1.webp) |
 | ------------------------------ | ------------------------------ |
 | ![Screenshot 2](review/2.webp) | ![Screenshot 3](review/3.webp) |
-| ![Screenshot 4](review/4.webp) | ![Screenshot 5](review/5.webp) |
+| ![Screenshot 4](review/4.webp) | ![Screenshot 5](review/desktop.webp) |
 | ![Screenshot 6](review/6.webp) | ![Screenshot 7](review/7.webp) |
 | ![Screenshot 8](review/8.webp) | ![Screenshot 9](review/9.webp) |
 
